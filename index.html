@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorting Algorithm Theatre</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div id="app">
+    <!-- Top Bar: Title & Stats -->
+    <header>
+      <div class="brand">
+        <div class="logo-icon">
+          <span></span><span></span><span></span>
+        </div>
+        <div>
+          <h1>Sorting Theatre</h1>
+          <p>Algorithm Visualization</p>
+        </div>
+      </div>
+
+      <div class="stats-dashboard">
+        <div class="stat-group">
+          <span class="stat-label">Comparisons</span>
+          <span class="stat-value" id="stat-comparisons">0</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-group">
+          <span class="stat-label">Swaps</span>
+          <span class="stat-value" id="stat-swaps">0</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-group">
+          <span class="stat-label">Status</span>
+          <span class="stat-value status-badge" id="stat-status">Idle</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Stage -->
+    <main class="stage">
+      <canvas id="sort-canvas"></canvas>
+
+      <!-- visual guide -->
+      <div class="legend">
+        <div class="legend-item"><span class="dot compare"></span> Compare</div>
+        <div class="legend-item"><span class="dot swap"></span> Swap</div>
+        <div class="legend-item"><span class="dot sorted"></span> Sorted</div>
+      </div>
+    </main>
+
+    <!-- Bottom Controls Dock -->
+    <footer class="controls-dock">
+      <div class="control-section">
+        <label>Algorithm</label>
+        <div class="custom-select-wrapper" id="algo-select-wrapper">
+          <div class="custom-select-trigger" id="algo-trigger">
+            <span id="algo-trigger-text">Bubble Sort</span>
+            <div class="arrow"></div>
+          </div>
+          <div class="custom-options" id="algo-options">
+            <div class="custom-option selected" data-value="bubble">Bubble Sort</div>
+            <div class="custom-option" data-value="insertion">Insertion Sort</div>
+            <div class="custom-option" data-value="selection">Selection Sort</div>
+            <div class="custom-option" data-value="quick">Quick Sort</div>
+          </div>
+          <!-- Hidden select for compatibility/easy value retrieval if needed, 
+               though we will manage state in JS. Keeping it for now might confuse logic.
+               Let's remove the select entirely and handle it pure JS. -->
+        </div>
+      </div>
+
+      <div class="separator"></div>
+
+      <div class="control-section wide">
+        <label>Speed</label>
+        <div class="slider-container">
+          <span class="speed-icon">🐢</span>
+          <input type="range" id="speed-slider" min="1" max="100" value="50">
+          <span class="speed-icon">🐇</span>
+        </div>
+      </div>
+
+      <div class="separator"></div>
+
+      <div class="action-buttons">
+        <button id="generate-btn" class="btn secondary" title="Shuffle Array">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Shuffle
+        </button>
+        <button id="play-btn" class="btn primary">
+          <span class="icon-play">▶</span> Sort
+        </button>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="/main.js"></script>
+</body>
+
+</html>
